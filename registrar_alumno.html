@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Alumno - Sistema Escolar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Registrar Alumno</h4>
+        </div>
+        <div class="card-body">
+            <div id="alert-container"></div>
+            <form id="formAlumno" novalidate>
+                
+                <h5>Datos del Alumno</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Matrícula <span class="text-danger">*</span></label>
+                        <input type="text" name="matricula" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" name="nombre_alumno" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" name="apellidos_alumno" class="form-control" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Fecha Nacimiento <span class="text-danger">*</span></label>
+                        <input type="date" name="fecha_nacimiento" class="form-control" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Tipo de Sangre</label>
+                        <input type="text" name="tipo_sangre" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">CURP <span class="text-danger">*</span></label>
+                        <input type="text" name="curp" class="form-control" required pattern="[A-Z]{4}[0-9]{6}[HM][A-Z]{5}[0-9]{2}">
+                    </div>
+                </div>
+
+                <h5 class="mt-4">Datos del Tutor</h5>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" name="nombre_tutor" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Apellidos <span class="text-danger">*</span></label>
+                        <input type="text" name="apellidos_tutor" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" name="telefono_tutor" class="form-control" pattern="[0-9]{10}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Correo</label>
+                        <input type="email" name="correo_tutor" class="form-control">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Registrar Alumno</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $("#formAlumno").on("submit", function(e) {
+        e.preventDefault(); // detener envío tradicional
+
+        let formData = $(this).serialize(); // serializar todos los campos
+
+        $.ajax({
+            url: "guardar_alumno.php",
+            type: "POST",
+            data: formData,
+            dataType: "json",
+            success: function(response) {
+                $("#alert-container").empty();
+                if (response.success) {
+                    $("#alert-container").append('<div class="alert alert-success">' + response.message + '</div>');
+                    $("#formAlumno")[0].reset();
+                } else {
+                    let errores = response.errors.join("<br>");
+                    $("#alert-container").append('<div class="alert alert-danger">' + errores + '</div>');
+                }
+            },
+            error: function() {
+                $("#alert-container").html('<div class="alert alert-danger">Error en la conexión con el servidor.</div>');
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

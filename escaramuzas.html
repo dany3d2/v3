@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hoja de Calificación - Escaramuzas</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+  body{background:#f7f7fb;padding:18px;font-family:system-ui,Arial,sans-serif}
+  .card {border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.06);background:#fff}
+  th, td {vertical-align:middle}
+  .small-muted{font-size:.85rem;color:#6b7280}
+  .sigline{height:34px;border:1px dashed #bbb;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h3 class="mb-3">Hoja de Calificación — Escaramuzas</h3>
+
+    <!-- DATOS GENERALES -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-4"><label class="form-label">Equipo / Escaramuza</label><input id="team"  class="form-control"></div>
+      <div class="col-md-4"><label class="form-label">Nombre de la charreada / evento</label><input id="event" class="form-control" value="CAMPEONATO NACIONAL CHARRO MAYOR 2025"></div>
+      <div class="col-md-4"><label class="form-label">Lugar / Estado</label><input id="place" class="form-control" value="ZACATECAS, ZAC"></div>
+
+      <div class="col-md-3"><label class="form-label">Capitana</label><input id="capitana" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">Instructor(a)</label><input id="instructor" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">Asociación</label><input id="asociacion" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">No. de participación</label><input id="numPart" class="form-control"></div>
+
+      <div class="col-md-3"><label class="form-label">Fecha</label><input id="date" type="date" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">Hora inicio</label><input id="timeStart" type="time" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">Hora fin</label><input id="timeEnd" type="time" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">Duración (mm:ss)</label><input id="duration" class="form-control" readonly></div>
+    </div>
+
+    <!-- INFRACCIONES PRESENTACIÓN -->
+    <div class="mb-3">
+      <h6 class="mb-2">Infracciones en Presentación</h6>
+      <div class="row g-2">
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_arreos" type="checkbox"><label class="form-check-label" for="inf_arreos">Cada concepto diferente en arreos (-2)</label></div></div>
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_atuendo" type="checkbox"><label class="form-check-label" for="inf_atuendo">Cada concepto diferente en atuendo (-2)</label></div></div>
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_crinolina" type="checkbox"><label class="form-check-label" for="inf_crinolina">Crinolina sin almidonar (-2)</label></div></div>
+      </div>
+      <div class="mt-2"><label class="form-label small-muted">Otros (describir)</label><input id="inf_presentacion_otros" class="form-control"></div>
+    </div>
+
+    <!-- INFRACCIONES VARIAS -->
+    <div class="mb-3">
+      <h6 class="mb-2">Infracciones Varias</h6>
+      <div class="row g-2">
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_no_reconocimiento" type="checkbox"><label class="form-check-label" for="inf_no_reconocimiento">No registrar horario de reconocimiento (-6)</label></div></div>
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_entrada" type="checkbox"><label class="form-check-label" for="inf_entrada">Entrar después de 1 minuto (-2)</label></div></div>
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_tiempo" type="checkbox"><label class="form-check-label" for="inf_tiempo">Por más del tiempo permitido (-5)</label></div></div>
+
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_musica" type="checkbox"><label class="form-check-label" for="inf_musica">Música no tradicional (-6)</label></div></div>
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_revision_med" type="checkbox"><label class="form-check-label" for="inf_revision_med">No ir a revisión médica (-6)</label></div></div>
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_no_desfilar" type="checkbox"><label class="form-check-label" for="inf_no_desfilar">Por no desfilar completas (-6)</label></div></div>
+
+        <div class="col-md-4"><div class="form-check"><input class="form-check-input" id="inf_papeleta" type="checkbox"><label class="form-check-label" for="inf_papeleta">No entregar papeleta a tiempo (-6)</label></div></div>
+        <div class="col-md-8"><label class="form-label small-muted">Otros (describir)</label><input id="inf_varios_otros" class="form-control"></div>
+      </div>
+    </div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="d-flex justify-content-end gap-2 mb-3">
+      <button id="calcAll" class="btn btn-outline-secondary">Calcular</button>
+      <button id="downloadJSON" class="btn btn-primary">Guardar (descargar JSON)</button>
+      <button id="clearForm" class="btn btn-outline-danger">Limpiar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+$(document).ready(function(){
+
+  /* --- Inicialización de ejercicios --- */
+  const defaultNames = ['Alineación/Entrada','Cruces','Coladeras','Abanicos','Giros','Caña','Figura libre','Transiciones','Formaciones','Cambio de ritmo','Salida intermedia','Salida final'];
+  const $exercisesBody = $('#exercisesBody');
+  const $puntasBody = $('#puntasBody');
+
+  function addDefaultExercisesRow(i){
+    $exercisesBody.append(`<tr>
+      <td>${i+1}</td>
+      <td><input class="form-control ex-name" value="${defaultNames[i]||''}"></td>
+      <td><input type="number" step="0.1" class="form-control ex-base" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control ex-ded" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control ex-bonus" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control ex-final" readonly value="0"></td>
+      <td class="text-center"><input type="checkbox" class="form-check-input ex-active" checked></td>
+    </tr>`);
+  }
+
+  for(let i=0;i<12;i++) addDefaultExercisesRow(i);
+
+  /* --- Competidoras dinámicas --- */
+  function addCompetidoraRow(name=''){
+    const idx = $puntasBody.children().length + 1;
+    $puntasBody.append(`<tr>
+      <td>${idx}</td>
+      <td><input class="form-control comp-name" value="${name}"></td>
+      <td><input type="number" step="0.1" class="form-control comp-ponerse" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control comp-unirse" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control comp-vel" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control comp-centro" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control comp-regreso" value="0"></td>
+      <td><input type="number" step="0.1" class="form-control comp-salida" value="0"></td>
+      <td><input class="form-control comp-total" readonly value="0"></td>
+      <td><input class="form-control comp-motivo"></td>
+    </tr>`);
+  }
+  addCompetidoraRow('Competidora 1');
+  addCompetidoraRow('Competidora 2');
+
+  $('#addCompetidora').click(()=>addCompetidoraRow());
+  $('#resetCompetidoras').click(()=>$puntasBody.empty());
+
+  /* --- Cálculos --- */
+  function parseNum(v){ return Number(v)||0; }
+
+  function calcExercises(){
+    $exercisesBody.find('tr').each(function(){
+      const $tr = $(this);
+      const base = parseNum($tr.find('.ex-base').val());
+      const ded  = parseNum($tr.find('.ex-ded').val());
+      const bonus = parseNum($tr.find('.ex-bonus').val());
+      const active = $tr.find('.ex-active').is(':checked');
+      const final = active ? (base - ded + bonus) : 0;
+      $tr.find('.ex-final').val(Math.round((final+Number.EPSILON)*100)/100);
+    });
+  }
+
+  function calcCompetidoras(){
+    let total = 0;
+    $puntasBody.find('tr').each(function(){
+      const $tr = $(this);
+      const sum = parseNum($tr.find('.comp-ponerse').val())
+                + parseNum($tr.find('.comp-unirse').val())
+                + parseNum($tr.find('.comp-vel').val())
+                + parseNum($tr.find('.comp-centro').val())
+                + parseNum($tr.find('.comp-regreso').val())
+                + parseNum($tr.find('.comp-salida').val());
+      $tr.find('.comp-total').val(Math.round((sum+Number.EPSILON)*100)/100);
+      total += sum;
+    });
+    $('#totalPuntas').val(Math.round((total+Number.EPSILON)*100)/100);
+  }
+
+  // Agrega aquí tus funciones para jueces, duración y descarga JSON usando jQuery
+
+  $('#calcAll').click(function(){
+    calcExercises();
+    calcCompetidoras();
+    // calcJueces();
+    // calcDuration();
+  });
+
+  // Delegación de input para recalcular automáticamente
+  $(document).on('input change', '.ex-base, .ex-ded, .ex-bonus, .ex-active', calcExercises);
+  $(document).on('input change', '.comp-ponerse, .comp-unirse, .comp-vel, .comp-centro, .comp-regreso, .comp-salida', calcCompetidoras);
+});
+</script>
+</body>
+</html>
